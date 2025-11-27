@@ -1,0 +1,155 @@
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* Dunklerer, stimmungsvollerer Hintergrund */
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    text-align: center;
+    color: #e0e0e0; /* Hellere Schriftfarbe für dunklen Hintergrund */
+    overflow: hidden; /* Verhindert Scrollen, falls Herzen überfliegen */
+    position: relative; /* Für die überfliegenden Herzen */
+}
+
+/* Container leicht transparent, damit der Hintergrund durchscheint */
+#container {
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1); /* Leicht transparenter, heller Hintergrund */
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4); /* Kräftigerer Schatten */
+    max-width: 90%;
+    width: 450px; /* Etwas breiter für mehr Platz */
+    backdrop-filter: blur(5px); /* Leichter Unschärfe-Effekt für den Hintergrund */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Dezenter Rahmen */
+    z-index: 10; /* Damit der Container über den Hintergrundherzen liegt */
+    position: relative;
+}
+
+h1 {
+    color: #ff69b4; /* Knalliges Pink (HotPink) für Überschriften */
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.6); /* Leichter Leuchteffekt */
+}
+
+h2 {
+    color: #ffc0cb; /* Helleres Pink (LightPink) für Unterschrift */
+    margin-bottom: 30px;
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #f0f0f0; /* Leicht hellere Textfarbe */
+}
+
+/* -------------------
+   Start-Bildschirm
+   ------------------- */
+#heart-button {
+    position: relative; /* Für die Partikel-Herzen */
+    display: inline-block;
+}
+
+#heart {
+    font-size: 120px; /* Noch größeres Herz */
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+    display: inline-block;
+    color: #ff4d6d; /* Ein kräftigeres, lebendiges Rot-Pink */
+    filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.8)); /* Kräftigerer Leuchteffekt */
+}
+
+#heart:hover {
+    transform: scale(1.2) rotate(-5deg); /* Etwas größer und leicht gedreht beim Hover */
+    filter: drop-shadow(0 0 25px rgba(255, 77, 109, 1)); /* Noch stärkerer Leuchteffekt */
+}
+
+/* -------------------
+   Nachrichten-Bildschirm
+   ------------------- */
+#message-screen {
+    padding: 20px 0;
+}
+
+#message-screen h1 {
+    font-size: 2.5em; /* Noch größere Überschrift */
+    color: #ffee00; /* Leuchtendes Gelb für den WOW-Effekt */
+    animation: pulse 1.5s infinite alternate, bounceIn 1s ease-out; /* Pulsieren + Bounce */
+    text-shadow: 0 0 20px rgba(255, 238, 0, 0.8);
+}
+
+.signature {
+    margin-top: 40px;
+    font-style: italic;
+    font-size: 1.2em;
+    color: #ff69b4; /* Passend zur Überschrift */
+    text-shadow: 0 0 5px rgba(255, 105, 180, 0.4);
+}
+
+/* Hilfsklasse zum Verstecken */
+.hidden {
+    display: none;
+}
+
+/* Keyframe für die Animation beim Anzeigen */
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.15); /* Etwas stärkerer Bounce */
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Keyframe für den Puls-Effekt (Nachricht) */
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.03);
+    }
+}
+
+
+/* -------------------
+   Kleine Herzen, die beim Klick aufsteigen
+   ------------------- */
+.flying-heart {
+    position: absolute;
+    font-size: 20px; /* Größe der Partikel-Herzen */
+    color: #ff4d6d; /* Farbe der Partikel-Herzen */
+    opacity: 0;
+    pointer-events: none; /* Nicht interaktiv */
+    animation: flyUp 3s ease-out forwards;
+    z-index: 5; /* Unter dem Haupt-Container */
+}
+
+@keyframes flyUp {
+    0% {
+        transform: translateY(0) scale(0);
+        opacity: 0;
+    }
+    10% {
+        transform: translateY(-20px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-200px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Responsiveness für kleinere Bildschirme */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8em;
+    }
+    #message-screen h1 {
